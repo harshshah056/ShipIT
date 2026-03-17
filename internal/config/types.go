@@ -7,6 +7,7 @@ type DeploymentConfig struct {
 	Frontend    *ServiceConfig   `yaml:"frontend,omitempty"`
 	Backend     *ServiceConfig   `yaml:"backend,omitempty"`
 	Database    *DatabaseConfig  `yaml:"database,omitempty"`
+	Remote      *RemoteConfig    `yaml:"remote,omitempty"`
 }
 
 // ServiceConfig represents frontend or backend service configuration
@@ -61,3 +62,15 @@ type DockerConfig struct {
 	NetworkMode string `yaml:"network_mode"`
 }
 
+// RemoteConfig represents remote deployment configuration
+type RemoteConfig struct {
+	Enabled     bool   `yaml:"enabled"`
+	Host        string `yaml:"host"`
+	Port        int    `yaml:"port"`
+	User        string `yaml:"user"`
+	AuthMethod  string `yaml:"auth_method"`  // "ssh_key", "password", "agent"
+	SSHKeyPath  string `yaml:"ssh_key_path,omitempty"`
+	Password    string `yaml:"password,omitempty"`
+	DockerHost  string `yaml:"docker_host,omitempty"`
+	Workspace   string `yaml:"workspace,omitempty"`
+}

@@ -1,0 +1,35 @@
+project_name: demo-app-remote
+domain: demo.example.com
+
+# Remote deployment configuration
+remote:
+  enabled: true
+  host: 192.168.1.100        # Remote server IP or hostname
+  port: 22                   # SSH port (default: 22)
+  user: deploy               # SSH user
+  auth_method: ssh_key       # ssh_key | password | agent
+  ssh_key_path: ~/.ssh/id_rsa  # Path to private SSH key
+  workspace: /opt/deployments/demo-app  # Remote workspace directory
+  docker_host: unix:///var/run/docker.sock  # Docker socket on remote
+
+frontend:
+  repo: git@bitbucket.org:org/frontend.git
+  port: 3000
+  build_args:
+    NODE_ENV: production
+  build_command: npm run build
+  env_file: .env.frontend
+
+backend:
+  repo: git@bitbucket.org:org/backend.git
+  port: 8080
+  build_args:
+    SPRING_PROFILE: prod
+  env_file: .env.backend
+
+database:
+  enabled: true
+  db_name: demo_db
+  db_user: demo_user
+  db_password: password123
+

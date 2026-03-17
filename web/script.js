@@ -26,6 +26,31 @@ document.getElementById('enableDatabase').addEventListener('change', function(e)
     }
 });
 
+document.getElementById('enableRemote').addEventListener('change', function(e) {
+    const config = document.getElementById('remoteConfig');
+    if (e.target.checked) {
+        config.style.display = 'block';
+    } else {
+        config.style.display = 'none';
+    }
+});
+
+document.getElementById('authMethod').addEventListener('change', function(e) {
+    const sshKeyConfig = document.getElementById('sshKeyConfig');
+    const passwordConfig = document.getElementById('passwordConfig');
+
+    if (e.target.value === 'ssh_key') {
+        sshKeyConfig.style.display = 'block';
+        passwordConfig.style.display = 'none';
+    } else if (e.target.value === 'password') {
+        sshKeyConfig.style.display = 'none';
+        passwordConfig.style.display = 'block';
+    } else {
+        sshKeyConfig.style.display = 'none';
+        passwordConfig.style.display = 'none';
+    }
+});
+
 // Tab switching
 function showTab(tabName) {
     const tabs = document.querySelectorAll('.tab-btn');
@@ -117,9 +142,10 @@ function collectFormData() {
         domain: document.getElementById('domain').value.trim(),
         frontend: null,
         backend: null,
-        database: null
+        database: null,
+        remote: null
     };
-    
+
     if (document.getElementById('enableFrontend').checked) {
         config.frontend = {
             repo: document.getElementById('frontendRepo').value.trim(),
@@ -137,7 +163,7 @@ function collectFormData() {
             stack: document.getElementById('backendStack').value
         };
     }
-    
+
     if (document.getElementById('enableDatabase').checked) {
         config.database = {
             enabled: true,
@@ -146,7 +172,29 @@ function collectFormData() {
             dbPassword: document.getElementById('dbPassword').value.trim()
         };
     }
-    
+
+    if (document.getElementById('enableRemote').checked) {
+        const authMethod = document.getElementById('authMethod').value;
+        config.remote = {
+            enabled: true,
+            host: document.getElementById('remoteHost').value.trim(),
+            port: parseInt(document.getElementById('remotePort').value),
+            user: document.getElementById('remoteUser').value.trim(),
+            authMethod: authMethod
+        };
+
+        if (authMethod === 'ssh_key') {
+            config.remote.sshKeyPath = document.getElementById('sshKeyPath').value.trim();
+        } else if (authMethod === 'password') {
+            config.remote.password = document.getElementById('remotePassword').value.trim();
+        }
+
+        const workspace = document.getElementById('remoteWorkspace').value.trim();
+        if (workspace) {
+            config.remote.workspace = workspace;
+        }
+    }
+
     return config;
 }
 
@@ -156,39 +204,61 @@ function validateConfig(config) {
         alert('❌ Project name is required');
         return false;
     }
-    
+
     if (!config.domain) {
         alert('❌ Domain is required');
         return false;
     }
-    
+
     if (!config.frontend && !config.backend) {
         alert('❌ At least one service (frontend or backend) is required');
         return false;
     }
-    
+
     if (config.frontend && !config.frontend.repo) {
         alert('❌ Frontend repository URL is required');
         return false;
     }
-    
+
     if (config.backend && !config.backend.repo) {
         alert('❌ Backend repository URL is required');
         return false;
     }
-    
+
     if (config.frontend && config.backend && config.frontend.port === config.backend.port) {
         alert('❌ Frontend and backend ports must be different');
         return false;
     }
-    
+
     if (config.database) {
         if (!config.database.dbName || !config.database.dbUser || !config.database.dbPassword) {
             alert('❌ All database fields are required when database is enabled');
             return false;
         }
     }
-    
+
+    if (config.remote) {
+        if (!config.remote.host) {
+            alert('❌ Remote host is required when remote deployment is enabled');
+            return false;
+        }
+
+        if (!config.remote.user) {
+            alert('❌ Remote SSH user is required when remote deployment is enabled');
+            return false;
+        }
+
+        if (config.remote.authMethod === 'ssh_key' && !config.remote.sshKeyPath) {
+            alert('❌ SSH key path is required when using SSH key authentication');
+            return false;
+        }
+
+        if (config.remote.authMethod === 'password' && !config.remote.password) {
+            alert('❌ Password is required when using password authentication');
+            return false;
+        }
+    }
+
     return true;
 }
 
@@ -196,19 +266,38 @@ function validateConfig(config) {
 function buildYAML(config) {
     let yaml = `project_name: ${config.projectName}\n`;
     yaml += `domain: ${config.domain}\n`;
-    
+
+    if (config.remote) {
+        yaml += `\nremote:\n`;
+        yaml += `  enabled: true\n`;
+        yaml += `  host: ${config.remote.host}\n`;
+        yaml += `  port: ${config.remote.port}\n`;
+        yaml += `  user: ${config.remote.user}\n`;
+        yaml += `  auth_method: ${config.remote.authMethod}\n`;
+
+        if (config.remote.authMethod === 'ssh_key') {
+            yaml += `  ssh_key_path: ${config.remote.sshKeyPath}\n`;
+        } else if (config.remote.authMethod === 'password') {
+            yaml += `  password: ${config.remote.password}\n`;
+        }
+
+        if (config.remote.workspace) {
+            yaml += `  workspace: ${config.remote.workspace}\n`;
+        }
+    }
+
     if (config.frontend) {
         yaml += `\nfrontend:\n`;
         yaml += `  repo: ${config.frontend.repo}\n`;
         yaml += `  port: ${config.frontend.port}\n`;
     }
-    
+
     if (config.backend) {
         yaml += `\nbackend:\n`;
         yaml += `  repo: ${config.backend.repo}\n`;
         yaml += `  port: ${config.backend.port}\n`;
     }
-    
+
     if (config.database) {
         yaml += `\ndatabase:\n`;
         yaml += `  enabled: true\n`;
@@ -216,7 +305,7 @@ function buildYAML(config) {
         yaml += `  db_user: ${config.database.dbUser}\n`;
         yaml += `  db_password: ${config.database.dbPassword}\n`;
     }
-    
+
     return yaml;
 }
 

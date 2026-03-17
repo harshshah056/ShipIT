@@ -95,6 +95,8 @@
                     </div>
                 </div>
 
+            </section>
+
             <!-- Database Configuration -->
             <section class="card">
                 <div class="section-header">
@@ -116,6 +118,57 @@
                     <div class="form-group">
                         <label for="dbPassword">Database Password *</label>
                         <input type="password" id="dbPassword" placeholder="Enter database password">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Remote Deployment Configuration -->
+            <section class="card remote-card">
+                <div class="section-header">
+                    <h2>🌐 Remote Deployment</h2>
+                    <label class="toggle">
+                        <input type="checkbox" id="enableRemote">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div id="remoteConfig" class="service-config" style="display: none;">
+                    <div class="info-box">
+                        <p>📡 Deploy to a remote server via SSH instead of the local machine.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="remoteHost">Remote Host (IP or Hostname) *</label>
+                        <input type="text" id="remoteHost" placeholder="192.168.1.100">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="remotePort">SSH Port</label>
+                            <input type="number" id="remotePort" value="22">
+                        </div>
+                        <div class="form-group">
+                            <label for="remoteUser">SSH User *</label>
+                            <input type="text" id="remoteUser" placeholder="deploy">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="authMethod">Authentication Method *</label>
+                        <select id="authMethod">
+                            <option value="ssh_key">SSH Key (Recommended)</option>
+                            <option value="password">Password</option>
+                            <option value="agent">SSH Agent</option>
+                        </select>
+                    </div>
+                    <div id="sshKeyConfig" class="form-group">
+                        <label for="sshKeyPath">SSH Key Path</label>
+                        <input type="text" id="sshKeyPath" placeholder="~/.ssh/id_rsa" value="~/.ssh/id_rsa">
+                    </div>
+                    <div id="passwordConfig" class="form-group" style="display: none;">
+                        <label for="remotePassword">Password *</label>
+                        <input type="password" id="remotePassword" placeholder="Enter SSH password">
+                    </div>
+                    <div class="form-group">
+                        <label for="remoteWorkspace">Remote Workspace Directory</label>
+                        <input type="text" id="remoteWorkspace" placeholder="/opt/deployments/my-app">
+                        <small class="help-text">Leave empty to use default: /opt/deployments/{project_name}</small>
                     </div>
                 </div>
             </section>
