@@ -1,0 +1,12 @@
+project_name: test-deployment
+domain: test.example.com
+
+frontend:
+  repo: YOUR_FRONTEND_REPO_URL_HERE
+  port: 3000
+
+# Uncomment and add your backend if needed
+# backend:
+#   repo: YOUR_BACKEND_REPO_URL_HERE
+#   port: 8080
+

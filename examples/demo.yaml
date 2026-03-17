@@ -1,0 +1,17 @@
+project_name: demo-app
+domain: demo.dev.xyz
+
+frontend:
+  repo: https://github.com/facebook/react.git
+  port: 3000
+
+backend:
+  repo: https://github.com/spring-projects/spring-boot.git
+  port: 8080
+
+database:
+  enabled: true
+  db_name: demo_db
+  db_user: demo_user
+  db_password: password123
+

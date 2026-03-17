@@ -1,0 +1,17 @@
+project_name: test-app
+domain: test.dev.xyz
+
+frontend:
+  repo: https://github.com/facebook/react.git
+  port: 3000
+
+backend:
+  repo: https://github.com/spring-projects/spring-boot.git
+  port: 8080
+
+database:
+  enabled: true
+  db_name: test_db
+  db_user: test_user
+  db_password: test123
+

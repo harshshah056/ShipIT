@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShipIt - Automated Deployment Platform</title>
+    <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="8" fill="#00928B"/>
+                    <path d="M16 8L24 12V20L16 24L8 20V12L16 8Z" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M16 16L16 24" stroke="white" stroke-width="2"/>
+                    <path d="M8 12L16 16L24 12" stroke="white" stroke-width="2"/>
+                </svg>
+                <span class="brand-name">ShipIt</span>
+                <span class="brand-badge">v1.0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="app-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Deployment</div>
+                <a href="#" class="sidebar-item active">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 1L15 5V11L8 15L1 11V5L8 1Z"/>
+                    </svg>
+                    <span>New Deployment</span>
+                </a>
+                <a href="#" class="sidebar-item">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M2 3h12v2H2V3zm0 4h12v2H2V7zm0 4h12v2H2v-2z"/>
+                    </svg>
+                    <span>History</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-container">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">New Deployment</h1>
+                    <p class="page-description">Deploy your application from Git to production</p>
+                </div>
+            </div>
+
+            <div class="content-wrapper">
+                <!-- Project Configuration -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Project Configuration</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="form-grid-2">
+                            <div class="form-field">
+                                <label class="form-label">Project Name <span class="required">*</span></label>
+                                <input type="text" id="projectName" class="form-input" placeholder="my-awesome-app" required>
+                                <span class="form-hint">Unique identifier for your project</span>
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label">Domain <span class="required">*</span></label>
+                                <input type="text" id="domain" class="form-input" placeholder="app.example.com" required>
+                                <span class="form-hint">Your application domain</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frontend Service -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Frontend Service</h2>
+                            <p class="card-subtitle">Configure your frontend application</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="enableFrontend" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="card-body" id="frontendConfig">
+                        <div class="form-field">
+                            <label class="form-label">Repository URL <span class="required">*</span></label>
+                            <input type="text" id="frontendRepo" class="form-input" placeholder="git@github.com:user/frontend.git">
+                        </div>
+                        <div class="form-grid-3">
+                            <div class="form-field">
+                                <label class="form-label">Branch</label>
+                                <input type="text" id="frontendBranch" class="form-input" placeholder="main" value="main">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label">Port</label>
+                                <input type="number" id="frontendPort" class="form-input" value="3000">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label">Stack</label>
+                                <select id="frontendStack" class="form-input">
+                                    <option value="auto">Auto-detect</option>
+                                    <option value="node">Node.js</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend Service -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Backend Service</h2>
+                            <p class="card-subtitle">Configure your backend application</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="enableBackend" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="card-body" id="backendConfig">
+                        <div class="form-field">
+                            <label class="form-label">Repository URL <span class="required">*</span></label>
+                            <input type="text" id="backendRepo" class="form-input" placeholder="git@github.com:user/backend.git">
+                        </div>
+                        <div class="form-grid-3">
+                            <div class="form-field">
+                                <label class="form-label">Branch</label>
+                                <input type="text" id="backendBranch" class="form-input" placeholder="main" value="main">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label">Port</label>
+                                <input type="number" id="backendPort" class="form-input" value="8081">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label">Stack</label>
+                                <select id="backendStack" class="form-input">
+                                    <option value="auto">Auto-detect</option>
+                                    <option value="java-maven">Java Maven</option>
+                                    <option value="java-gradle">Java Gradle</option>
+                                    <option value="node">Node.js</option>
+                                    <option value="python">Python</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Configuration -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">Database Configuration</h2>
+                            <p class="card-subtitle">MySQL database settings</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="enableDatabase" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="card-body" id="databaseConfig">
+                        <div class="form-grid-2">
+                            <div class="form-field">
+                                <label class="form-label">Database Name <span class="required">*</span></label>
+                                <input type="text" id="dbName" class="form-input" placeholder="myapp_db">
+                            </div>
+                            <div class="form-field">
+                                <label class="form-label">Database User</label>
+                                <input type="text" id="dbUser" class="form-input" placeholder="root" value="root">
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label">Database Password <span class="required">*</span></label>
+                            <input type="password" id="dbPassword" class="form-input" placeholder="Enter database password">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="action-bar">
+                    <button class="btn btn-secondary" onclick="generateYAML()">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M4 2h8v2H4V2zm0 4h8v2H4V6zm0 4h5v2H4v-2z"/>
+                        </svg>
+                        Generate YAML
+                    </button>
+                    <button class="btn btn-primary" onclick="testDeployment()">
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M8 1L15 5V11L8 15L1 11V5L8 1Z"/>
+                        </svg>
+                        Deploy Now
+                    </button>
+                </div>
+
+                <!-- Output Section -->
+                <div class="card" id="outputSection" style="display: none;">
+                    <div class="card-header">
+                        <h2 class="card-title">Deployment Output</h2>
+                        <div class="output-actions">
+                            <button class="btn-icon" onclick="clearOutput()" title="Clear">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M2 3h12v2H2V3zm2 3v8h8V6H4z"/>
+                                </svg>
+                            </button>
+                            <button class="btn-icon" onclick="downloadLogs()" title="Download">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 1v10M4 7l4 4 4-4M2 14h12"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="tabs">
+                            <button class="tab-btn active" onclick="showTab('results')">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M2 2h12v12H2V2z"/>
+                                </svg>
+                                Live Logs
+                            </button>
+                            <button class="tab-btn" onclick="showTab('yaml')">
+                                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M4 2h8v2H4V2zm0 4h8v2H4V6zm0 4h5v2H4v-2z"/>
+                                </svg>
+                                YAML Config
+                            </button>
+                        </div>
+                        <div id="resultsOutput" class="output-content">
+                            <pre id="resultsContent"></pre>
+                        </div>
+                        <div id="yamlOutput" class="output-content" style="display: none;">
+                            <pre id="yamlContent"></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>
+

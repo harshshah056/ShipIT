@@ -1,0 +1,9 @@
+project_name: frontend-app
+domain: frontend.dev.xyz
+
+frontend:
+  repo: git@github.com:org/react-app.git
+  port: 3000
+  build_args:
+    NODE_ENV: production
+

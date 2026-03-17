@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShipIt - Git-to-Domain Deployment Automation</title>
+    <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 ShipIt v1.0</h1>
+            <p class="subtitle">Git-to-Domain Deployment Automation</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Project Configuration -->
+            <section class="card">
+                <h2>📋 Project Configuration</h2>
+                <div class="form-group">
+                    <label for="projectName">Project Name *</label>
+                    <input type="text" id="projectName" placeholder="my-awesome-app" required>
+                </div>
+                <div class="form-group">
+                    <label for="domain">Domain *</label>
+                    <input type="text" id="domain" placeholder="app.example.com" required>
+                </div>
+            </section>
+
+            <!-- Frontend Configuration -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>🎨 Frontend Service</h2>
+                    <label class="toggle">
+                        <input type="checkbox" id="enableFrontend" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div id="frontendConfig" class="service-config">
+                    <div class="form-group">
+                        <label for="frontendRepo">Repository URL *</label>
+                        <input type="text" id="frontendRepo" placeholder="git@github.com:user/frontend.git">
+                    </div>
+                    <div class="form-group">
+                        <label for="frontendBranch">Branch</label>
+                        <input type="text" id="frontendBranch" placeholder="main" value="main">
+                    </div>
+                    <div class="form-group">
+                        <label for="frontendPort">Port *</label>
+                        <input type="number" id="frontendPort" value="3000">
+                    </div>
+                    <div class="form-group">
+                        <label for="frontendStack">Stack Type</label>
+                        <select id="frontendStack">
+                            <option value="auto">Auto-detect</option>
+                            <option value="node">Node.js</option>
+                            <option value="custom">Custom Dockerfile</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Backend Configuration -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>⚙️ Backend Service</h2>
+                    <label class="toggle">
+                        <input type="checkbox" id="enableBackend" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div id="backendConfig" class="service-config">
+                    <div class="form-group">
+                        <label for="backendRepo">Repository URL *</label>
+                        <input type="text" id="backendRepo" placeholder="git@github.com:user/backend.git">
+                    </div>
+                    <div class="form-group">
+                        <label for="backendBranch">Branch</label>
+                        <input type="text" id="backendBranch" placeholder="main" value="main">
+                    </div>
+                    <div class="form-group">
+                        <label for="backendPort">Port *</label>
+                        <input type="number" id="backendPort" value="8081">
+                    </div>
+                    <div class="form-group">
+                        <label for="backendStack">Stack Type</label>
+                        <select id="backendStack">
+                            <option value="auto">Auto-detect</option>
+                            <option value="java-maven">Java Maven</option>
+                            <option value="java-gradle">Java Gradle</option>
+                            <option value="node">Node.js</option>
+                            <option value="python">Python</option>
+                            <option value="custom">Custom Dockerfile</option>
+                        </select>
+                    </div>
+                </div>
+
+            <!-- Database Configuration -->
+            <section class="card">
+                <div class="section-header">
+                    <h2>🗄️ Database Configuration</h2>
+                    <label class="toggle">
+                        <input type="checkbox" id="enableDatabase" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div id="databaseConfig" class="service-config">
+                    <div class="form-group">
+                        <label for="dbName">Database Name *</label>
+                        <input type="text" id="dbName" placeholder="myapp_db">
+                    </div>
+                    <div class="form-group">
+                        <label for="dbUser">Database User</label>
+                        <input type="text" id="dbUser" placeholder="root" value="root">
+                    </div>
+                    <div class="form-group">
+                        <label for="dbPassword">Database Password *</label>
+                        <input type="password" id="dbPassword" placeholder="Enter database password">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="actions">
+                <button class="btn btn-secondary" onclick="generateYAML()">📄 Generate YAML</button>
+                <button class="btn btn-primary" onclick="testDeployment()">🚀 Deploy Now</button>
+            </div>
+
+            <!-- Output Section -->
+            <section class="card output-section" id="outputSection" style="display: none;">
+                <h2>📊 Deployment Output</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('results')">📺 Live Logs</button>
+                    <button class="tab-btn" onclick="showTab('yaml')">📄 YAML Config</button>
+                </div>
+                <div id="resultsOutput" class="output-content">
+                    <pre id="resultsContent"></pre>
+                </div>
+                <div id="yamlOutput" class="output-content" style="display: none;">
+                    <pre id="yamlContent"></pre>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js?v=3"></script>
+</body>
+</html>
+

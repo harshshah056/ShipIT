@@ -1,0 +1,15 @@
+project_name: api-service
+domain: api.dev.xyz
+
+backend:
+  repo: git@github.com:org/spring-boot-api.git
+  port: 8080
+  build_args:
+    SPRING_PROFILE: production
+
+database:
+  enabled: true
+  db_name: api_db
+  db_user: api_user
+  db_password: secure_password_123
+
